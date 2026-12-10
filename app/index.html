@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TV Home Launcher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stage" class="theme-sunset">
+    <div id="atmosphere" class="atmosphere" aria-hidden="true"></div>
+    <div id="app"></div>
+    <div id="weather-badge" class="weather-badge" role="img" hidden>
+      <span class="weather-symbol" aria-hidden="true"></span>
+      <span class="weather-temperature"></span>
+      <span class="weather-meta"><span class="weather-location"></span><small>Open-Meteo</small></span>
+    </div>
+    <div id="toast" role="status"></div>
+    <div id="dialog" class="dialog-wrap hidden"></div>
+  </div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="atmosphere.js"></script>
+</body>
+</html>

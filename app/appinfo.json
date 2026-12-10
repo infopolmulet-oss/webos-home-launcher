@@ -1,0 +1,16 @@
+{
+  "id": "org.example.tvhomelauncher",
+  "version": "0.4.4",
+  "vendor": "TV Home Launcher",
+  "title": "TV Home Launcher",
+  "type": "web",
+  "main": "index.html",
+  "icon": "icon.png",
+  "largeIcon": "large-icon.png",
+  "bgColor": "#060b20",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "requiredACG": [
+    "application.launcher"
+  ]
+}

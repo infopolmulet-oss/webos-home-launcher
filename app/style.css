@@ -1,0 +1,356 @@
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#04081a; font-family:Arial,Helvetica,sans-serif; color:#fff; }
+#stage { position:absolute; left:0; top:0; width:1920px; height:1080px; overflow:hidden; transform-origin:top left; background: radial-gradient(ellipse at 83% 83%, #212055 0%, transparent 38%), #060b20; }
+#stage:before { content:""; position:absolute; top:0;right:0;bottom:0;left:0; z-index:0; background:url('assets/eclipse.jpg') center center/cover no-repeat; opacity:1; pointer-events:none; }
+#stage:after { content:""; position:absolute; top:0;right:0;bottom:0;left:0; z-index:0; background:linear-gradient(to bottom,rgba(4,7,22,.22) 0%,rgba(4,7,23,.25) 22%,rgba(4,8,22,.75) 71%,rgba(3,7,19,.96) 100%); pointer-events:none; }
+#stage.theme-ocean:before { filter:hue-rotate(55deg) saturate(1.3); }
+#stage.theme-purple:before { filter:hue-rotate(-36deg) saturate(1.6); }
+#app { position:relative; z-index:1; width:100%; height:100%; }
+.header { height:132px; display:flex; align-items:center; border-bottom:1px solid rgba(255,255,255,.1); padding:0 74px; gap:22px; }
+.brandmark { width:66px; height:66px; border-radius:20px; background:linear-gradient(135deg,#b547ff,#355aff 65%,#06d8fa); display:flex; align-items:center; justify-content:center; box-shadow:0 0 35px rgba(138,78,255,.4); font-size:41px; font-weight:900; color:white; text-shadow:0 2px 8px rgba(0,0,0,.2); }
+.brandcopy { min-width:410px; }
+.brandtitle { margin:0; font-size:38px; letter-spacing:-1.7px; font-weight:800; line-height:1; }
+.brandtitle span { color:#e08bff; }
+.nav { display:flex; gap:14px; margin-left:auto; }
+.nav-btn { min-width:150px; padding:18px 26px; font-size:22px; font-weight:700; text-align:center; border-radius:42px; color:#e9e9ff; border:1px solid transparent; background:rgba(29,29,76,.23); cursor:pointer; }
+.nav-btn.active { border:1px solid rgba(195,163,255,.9); background:linear-gradient(130deg,rgba(119,58,255,.7),rgba(54,67,165,.57)); box-shadow:inset 0 1px 1px rgba(255,255,255,.22), 0 0 28px rgba(143,83,255,.25); }
+.nav-btn:focus { outline:none; }
+.clock { margin-left:34px; width:150px; text-align:right; font-size:35px; font-weight:700; letter-spacing:-1px; }
+
+.page { padding:32px 72px 40px; height:948px; }
+h1 { font-size:56px; line-height:1.1; margin:13px 0 12px; letter-spacing:-2px; font-weight:800; }
+h1 em { color:#af9cff; font-style:normal; }
+.cards { display:flex; gap:18px; }
+.app-card { color:#fff; width:calc((100% - 72px)/5); height:360px; border-radius:27px; position:relative; border:1px solid rgba(255,255,255,.15); overflow:hidden; cursor:pointer; box-shadow:0 14px 30px rgba(0,0,0,.27); background:linear-gradient(150deg,#14092d,#160e2b); }
+.app-card:before { position:absolute; content:""; top:0;right:0;bottom:0;left:0; opacity:.8; }
+.app-card.youtube:before { background:radial-gradient(ellipse at 52% 13%,#b90538 0%,#260018 58%,#0f102c 100%); }
+.app-card.netflix:before { background:linear-gradient(146deg,#18080c 0%,#1b0715 64%,#670e36); }
+.app-card.spotify:before { background:linear-gradient(140deg,#041c1c,#043b2d 65%,#082532); }
+.app-card.tv:before { background:linear-gradient(140deg,#22105e,#322279 58%,#110e31); }
+.app-card.disney:before { background:linear-gradient(145deg,#09124f,#174c94); }
+.app-card.prime:before { background:linear-gradient(145deg,#062d55,#006bba); }
+.app-card.plex:before { background:linear-gradient(145deg,#3c1809,#251a36); }
+.app-card.browser:before { background:linear-gradient(145deg,#163b63,#0a174e); }
+.app-card.photos:before { background:linear-gradient(145deg,#5b1f67,#173567); }
+.app-card.store:before { background:linear-gradient(145deg,#392452,#292b75); }
+.app-card:after { content:""; position:absolute; height:98px; left:0; right:0; bottom:-20px; transform:skewY(-9deg); opacity:.34; filter:blur(20px); background:linear-gradient(90deg,transparent,#9c3ef6,transparent); }
+.app-card.youtube:after,.app-card.netflix:after {background:linear-gradient(90deg,transparent,#fe1956,transparent); }
+.app-card.spotify:after {background:linear-gradient(90deg,transparent,#09e785,transparent); }
+.app-card .card-inner { position:absolute; top:0;right:0;bottom:0;left:0; z-index:1; display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; padding:14px; }
+.logo-area { height:130px; display:flex; align-items:center; justify-content:center; width:100%; }
+.logo-area svg { display:block; }
+.netflix-logo { font-weight:900; font-size:128px; color:#f31d3c; font-family:Arial Black,Arial,sans-serif; line-height:1; text-shadow:6px 7px 0 rgba(0,0,0,.23); }
+.logotype { font-size:45px; font-weight:900; letter-spacing:-2px; }
+.spotify-logo { width:112px; height:112px; background:#19e977; border-radius:50%; display:flex; justify-content:center; align-items:center; }
+.spotify-logo svg {width:85px;height:85px;}
+.tv-logo { font-size:90px; font-weight:800; color:#faf9ff; }
+.card-title { font-size:37px; font-weight:800; letter-spacing:-1.2px; margin-top:11px; }
+.focused { z-index:6!important; outline:4px solid #f5ebff!important; border-color:#e5c2ff!important; box-shadow:0 0 0 9px rgba(172,73,255,.8), 0 0 42px 12px rgba(173,77,255,.6),0 12px 40px rgba(0,0,0,.4)!important; }
+.app-card.focused {transform:scale(1.012);}
+.library-layout {margin-top:20px;}
+.library-grid {display:flex;flex-wrap:wrap;gap:18px;}
+.library-card { position:relative;cursor:pointer;width:calc((100% - 90px)/6);height:175px;border-radius:22px;border:1px solid rgba(255,255,255,.19);background:linear-gradient(139deg,rgba(23,31,77,.86),rgba(35,27,80,.86));display:flex;align-items:center;justify-content:center;flex-direction:column;color:white;box-shadow:0 16px 25px rgba(1,1,12,.22); }
+.library-card .symbol {font-size:64px; font-weight:900; line-height:1.05; margin-bottom:10px;}
+.library-card .text-logo {font-size:34px; font-weight:800; line-height:1.05;margin-bottom:12px;}
+.library-card .lib-label {font-size:21px;font-weight:700;}
+.library-card.youtube {background:linear-gradient(145deg,#a80323,#380a1e);}
+.library-card.netflix {background:linear-gradient(145deg,#0b0b0d,#42071b);}
+.library-card.spotify {background:linear-gradient(145deg,#06472a,#052020);}
+.library-card.tv {background:linear-gradient(145deg,#39217c,#1a173c);}
+.library-card.disney {background:linear-gradient(145deg,#0c2e7d,#142251);}
+.library-card.prime {background:linear-gradient(145deg,#065fa4,#07234f);}
+.library-card.plex {background:linear-gradient(145deg,#65330e,#291b26);}
+.library-card.browser {background:linear-gradient(145deg,#184582,#162051);}
+.library-card.photos {background:linear-gradient(145deg,#572d7b,#1e1855);}
+.library-card.store {background:linear-gradient(145deg,#2e2a6d,#312054);}
+.library-card.settings {background:linear-gradient(145deg,#633781,#26245f);}
+.lower-heading {font-size:27px; margin:40px 0 20px; font-weight:800;}
+.entry-row {display:flex;gap:18px;}
+.entry-card {background:rgba(33,44,85,.8);border:1px solid rgba(255,255,255,.2);padding:22px;border-radius:20px;width:calc((100% - 72px)/5);font-size:24px;color:white;cursor:pointer;text-align:center;}
+.settings-row { display:flex; gap:25px; margin-top:29px; }
+.settings-panel {border:1px solid rgba(173,162,255,.26);background:linear-gradient(136deg,rgba(25,27,68,.93),rgba(37,31,83,.86));border-radius:28px;padding:28px; flex:1;min-height:430px;box-shadow:0 12px 35px rgba(0,0,0,.3);}
+.settings-panel.first {flex:1.1;}
+.settings-panel h2 {font-size:28px;margin:0 0 9px;}
+.settings-panel p {font-size:19px;color:#cac9e3;margin:0 0 23px;line-height:1.4;}
+.pref-list {display:flex; gap:14px;}
+.pref {background:rgba(44,31,101,.8); border:1px solid rgba(209,194,255,.25);color:white;border-radius:17px;width:19%;height:125px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:13px;font-size:18px;font-weight:bold;}
+.pref .pref-no {font-size:24px;color:#a7a3ff;}
+.setting-btn {border-radius:17px;padding:20px 25px;background:rgba(84,60,162,.6);border:1px solid rgba(212,181,253,.45);color:white;font-size:21px;font-weight:bold;cursor:pointer;text-align:left;display:block;margin:16px 0;width:100%;}
+.wallpaper-picker {display:flex;gap:15px;}
+.wallpaper {position:relative;cursor:pointer;border-radius:21px;border:2px solid rgba(255,255,255,.22);width:31%;height:170px;overflow:hidden;background:url('assets/eclipse.jpg') center center/auto 100%;}
+.wallpaper.ocean {filter:hue-rotate(55deg) saturate(1.3);}
+.wallpaper.purple {filter:hue-rotate(-36deg) saturate(1.6);}
+.wallpaper span {position:absolute;bottom:10px;left:10px;font-size:16px;color:white;font-weight:bold;text-shadow:0 1px 3px black;}
+.panel-note {font-size:17px;line-height:1.4;color:#b8b7d4;margin-top:20px;}
+.sysline {margin-top:16px;font-size:19px;color:#e8e7fc;}
+.sysline strong {color:white;}
+#toast {z-index:30;display:none;position:absolute;bottom:65px;left:50%;transform:translateX(-50%);font-size:22px;min-width:470px;max-width:1250px;padding:22px 28px;text-align:center;background:#181c40;border:1px solid rgba(225,209,255,.8);border-radius:18px;box-shadow:0 15px 50px rgba(0,0,0,.5);}
+.dialog-wrap {position:absolute;z-index:20;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;}
+.dialog-wrap.hidden {display:none;}
+.dialog-box {padding:38px 44px;width:790px;border-radius:24px;border:1px solid #8b74bc;background:#111631;box-shadow:0 0 75px rgba(163,87,243,.4);}
+.dialog-box h2 {font-size:31px;margin:0 0 15px;}
+.dialog-box p {font-size:20px;color:#ddd;line-height:1.4;}
+.dialog-box input {width:100%;padding:20px 24px;background:#080d22;color:white;border:1px solid #aa8dce;border-radius:11px;font-size:24px;}
+.dialog-actions {display:flex;gap:18px;justify-content:flex-end;margin-top:24px;}
+.dialog-actions button {background:#483b88;color:#fff;font-size:21px;padding:16px 29px;border:1px solid #aa96dc;border-radius:12px;cursor:pointer;}
+.dialog-actions button.save {background:#734de0;}
+.footer-hint {position:absolute;bottom:18px;left:76px;font-size:16px;color:#a8b0cd;letter-spacing:.15px;}
+
+
+/* webOS 4 / Chromium 53 compatibility (no flex gap or inset): */
+.header,.nav,.cards,.library-grid,.entry-row,
+.settings-row,.pref-list,.wallpaper-picker,.dialog-actions { gap:0; }
+.header > .brandcopy { margin-left:22px; }
+.nav-btn + .nav-btn { margin-left:14px; }
+.cards > .app-card + .app-card { margin-left:18px; }
+.library-grid > .library-card { margin-right:18px; margin-bottom:18px; }
+.library-grid > .library-card:nth-child(6n) { margin-right:0; }
+.entry-row > .entry-card + .entry-card { margin-left:18px; }
+.settings-row > .settings-panel + .settings-panel { margin-left:25px; }
+.pref-list > .pref + .pref { margin-left:14px; }
+.pref-list > .pref { width:calc((100% - 56px)/5); }
+.wallpaper-picker > .wallpaper + .wallpaper { margin-left:15px; }
+.dialog-actions > button + button { margin-left:18px; }
+/* Ensure content is fully centered inside each card, even on older Chromium. */
+.app-card .card-inner { top:0;right:0;bottom:0;left:0; }
+/* The first home-screen row must always stay on one line. */
+.cards { flex-wrap:nowrap; }
+.app-card { flex-shrink:0; }
+.library-card { flex-shrink:0; }
+
+.catalog-nav { display:flex; align-items:center; justify-content:center; height:66px; }
+.catalog-nav span { padding:0 20px; color:#d5d2ed; font-size:20px; }
+.catalog-nav .setting-btn { margin:0; }
+.library-card { padding:12px; overflow:hidden; }
+.library-card .lib-label { max-width:100%; overflow-wrap:break-word; }
+.entry-row .entry-card { min-width:0; flex:1; }
+
+/* Lienzo fijo de 1920 × 1080, escalado desde app.js. */
+#stage { background:#080d13; }
+#stage:after {
+  background:linear-gradient(90deg,rgba(5,10,15,.68),transparent 62%),
+             linear-gradient(180deg,rgba(5,10,15,.49),transparent 31%,rgba(5,10,15,.48) 61%,#080d13 99%);
+}
+#stage.theme-ocean:before,.wallpaper.ocean { filter:hue-rotate(-38deg) saturate(1.15); }
+#stage.theme-purple:before,.wallpaper.purple { filter:hue-rotate(78deg) saturate(1.12); }
+.header { height:122px; border-bottom:0; padding:0 80px; }
+.brandmark {
+  width:52px; height:52px; border-radius:16px;
+  background:rgba(126,231,228,.13); border:1px solid rgba(156,255,251,.35);
+  box-shadow:0 0 30px rgba(95,240,233,.09);
+}
+.brandmark svg { width:32px; height:32px; }
+.header > .brandcopy { min-width:0; margin-left:16px; }
+.brandtitle { font-size:25px; letter-spacing:2px; }
+.brandtitle span,h1 em { color:#a5f5ee; }
+.nav {
+  position:absolute; left:50%; transform:translateX(-50%); margin:0;
+  border:1px solid rgba(221,250,250,.16); border-radius:40px;
+  padding:6px; background:rgba(9,20,27,.85);
+}
+.nav-btn { min-width:112px; padding:12px 22px; font-size:20px; background:transparent; }
+.nav-btn + .nav-btn { margin-left:2px; }
+.nav-btn.active { color:#092327; background:#b3f3ec; border-color:transparent; box-shadow:none; }
+.clock { margin-left:auto; color:#e1ecef; font-size:28px; font-weight:400; }
+.page { height:958px; padding-left:80px; padding-right:80px; }
+.home-page { padding-top:244px; }
+.home-page h1 {
+  margin:0 0 34px; font-size:74px; letter-spacing:-3px; line-height:1.05;
+  text-shadow:0 4px 32px #060b12;
+}
+.app-card {
+  height:230px; border-radius:28px; background:#121b25;
+  border-color:rgba(220,242,246,.25);
+  transition:transform .16s ease-out,box-shadow .16s ease-out;
+}
+.app-card:before { opacity:1; }
+.app-card.youtube:before { background:radial-gradient(ellipse at 48% 22%,#602333,#261923 70%,#131a24); }
+.app-card.netflix:before { background:radial-gradient(ellipse at 48% 22%,#511f32,#241821 72%,#141b24); }
+.app-card.spotify:before { background:radial-gradient(ellipse at 48% 22%,#1d513e,#142e2a 70%,#121c24); }
+.app-card.tv:before { background:radial-gradient(ellipse at 48% 22%,#32445b,#1d2a39 70%,#141d28); }
+.app-card:after { display:none; }
+.logo-area { height:112px; }
+.logo-area > svg { width:102px; height:auto; }
+.netflix-logo { font-size:104px; }
+.spotify-logo { width:88px;height:88px; }
+.spotify-logo svg { width:68px;height:68px; }
+.tv-logo { font-size:72px; }
+.card-title { font-size:28px; letter-spacing:-.55px; margin-top:13px; }
+.focused {
+  outline:0!important; border-color:#d8fffa!important;
+  box-shadow:0 0 0 3px #cbfff8,0 0 30px rgba(117,250,236,.36),0 16px 42px rgba(0,0,0,.42)!important;
+}
+.app-card.focused { transform:translateY(-7px) scale(1.026); }
+.lower-heading { margin:28px 0 17px; color:#e3edf0; font-size:24px; letter-spacing:.15px; }
+.entry-row .entry-card {
+  position:relative; display:flex; align-items:flex-end; justify-content:flex-start;
+  min-height:129px; overflow:hidden; text-align:left; border-radius:21px;
+  color:#e2edf0; padding:16px 18px; font-size:21px; font-weight:bold;
+  background:#15212c; border-color:rgba(220,242,246,.22);
+}
+.entry-row .connector {
+  background:linear-gradient(90deg,rgba(5,11,17,.64),transparent 70%),
+             linear-gradient(0deg,#0b1119,transparent 62%),
+             url('assets/connector.jpg') center 43%/cover no-repeat;
+}
+.entry-icon { position:absolute; top:17px; right:21px; color:#9cf2e8; font-size:42px; line-height:1; }
+.entry-row .usb { background:radial-gradient(ellipse at 77% 18%,#204638,#15252d 70%); }
+.entry-row .share { background:radial-gradient(ellipse at 77% 18%,#27485b,#182630 70%); }
+.settings-panel {background:linear-gradient(140deg,#152732,#15202a); border-color:#324653; }
+.setting-btn,.pref {background:#203643; border-color:#456371;}
+.catalog-nav .setting-btn { width:auto; }
+.settings-panel .pref-no,.footer-hint { color:#a3bcc2; }
+.footer-hint { left:80px; bottom:26px; }
+
+.entry-row .usb,.entry-row .share {
+  background-position:center,center,center 45%;
+  background-size:auto,auto,cover;
+  background-repeat:no-repeat;
+}
+.entry-row .usb {
+  background-image:linear-gradient(90deg,rgba(5,11,17,.48),transparent 72%),
+                   linear-gradient(0deg,#0b1119,transparent 66%),url('assets/usb.jpg');
+}
+.entry-row .share {
+  background-image:linear-gradient(90deg,rgba(5,11,17,.58),transparent 72%),
+                   linear-gradient(0deg,#0b1119,transparent 66%),url('assets/share.jpg');
+}
+.tv-logo { width:98px; height:63px; position:relative; border:5px solid #cce3fc; border-radius:12px; }
+.tv-logo:after { content:""; position:absolute; width:44px; height:5px; border-radius:5px; background:#cce3fc; left:22px; bottom:-17px; }
+
+/* Catalog and settings share the home palette and keep the fixed TV safe area. */
+.catalog-page,.preferences-page { padding-top:38px; }
+.view-heading { display:flex; align-items:center; justify-content:space-between; height:75px; margin-bottom:25px; }
+.view-heading h1 { font-size:65px; margin:0; letter-spacing:-2px; }
+.catalog-nav { padding:5px; height:auto; border:1px solid #35525e; border-radius:34px; background:#0e1b25; }
+.catalog-nav span { min-width:86px; text-align:center; padding:0 15px; }
+.catalog-nav .setting-btn { text-align:center; padding:5px 16px 9px; font-size:30px; line-height:1; border-radius:25px; }
+.catalog-page .library-card {
+  height:177px; padding:14px; border-radius:26px;
+  border-color:#3b525d; background:linear-gradient(152deg,#1d303e,#101a24);
+  box-shadow:0 10px 22px rgba(0,0,0,.3);
+}
+.catalog-page .library-card.youtube,.catalog-page .library-card.netflix { background:linear-gradient(152deg,#40232e,#191923); }
+.catalog-page .library-card.spotify { background:linear-gradient(152deg,#23483d,#132321); }
+  background:linear-gradient(152deg,#1b4053,#141f2b);
+}
+.app-badge,.app-monogram {
+  display:block; width:94px; height:94px; object-fit:contain; border-radius:20px;
+}
+.app-monogram { padding-top:29px; text-align:center; color:#b6f6ef; background:#203540; font-size:29px; font-weight:bold; }
+.catalog-page .lib-label { margin-top:13px; color:#f0f8fb; font-size:21px; }
+.catalog-page .lower-heading { margin-top:16px; }
+.preferences-page .view-heading { margin-bottom:19px; }
+.preferences-page h2 { margin:0 0 16px; font-size:28px; }
+.preferences-page .wallpaper {
+  flex:1; height:224px; width:auto; position:relative; border-radius:24px; border:1px solid #45606a;
+  background:linear-gradient(0deg,rgba(4,11,17,.92),transparent 53%),url('assets/eclipse.jpg') center 42%/cover;
+  filter:none;
+}
+.preferences-page .wallpaper + .wallpaper { margin-left:20px; }
+.preferences-page .wallpaper.ocean,.preferences-page .wallpaper.purple { background:#0d1d27; }
+.preferences-page .wallpaper.ocean:before,.preferences-page .wallpaper.purple:before {
+  content:""; position:absolute; top:0;right:0;bottom:0;left:0;
+  background:linear-gradient(0deg,rgba(4,11,17,.92),transparent 53%),url('assets/eclipse.jpg') center 42%/cover;
+}
+.preferences-page .wallpaper.ocean:before { filter:hue-rotate(-38deg) saturate(1.15); }
+.preferences-page .wallpaper.purple:before { filter:hue-rotate(78deg) saturate(1.12); }
+.preferences-page .wallpaper span { left:22px; bottom:18px; font-size:25px; }
+.preferences-page .wallpaper.selected { border-color:#a5f5ee; }
+.preferences-page .wallpaper b {
+  position:absolute; right:17px; top:17px; border-radius:50%; width:34px; height:34px; line-height:34px;
+  background:#a5f5ee; color:#10262b; font-size:20px;
+}
+.favorites-panel {
+  margin-top:28px; padding:24px; border:1px solid #36525c; border-radius:25px;
+  background:linear-gradient(145deg,#172d38,#121d28);
+}
+.settings-heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+.settings-heading h2 { margin:0 0 5px; }
+.settings-heading p { color:#b4cbd3; margin:0; font-size:19px; }
+.settings-heading .setting-btn { width:auto; margin:0; padding:13px 20px; }
+.favorites-panel .pref {
+  height:103px; display:flex; align-items:center; flex-direction:row; justify-content:flex-start;
+  padding:12px 15px; background:#192a35; border-color:#3c5461; text-align:left; font-size:22px;
+}
+.favorites-panel .app-badge,.favorites-panel .app-monogram { width:65px; height:65px; flex-shrink:0; margin-right:15px; border-radius:14px; }
+.favorites-panel .app-monogram { padding-top:17px; }
+.settings-link {
+  position:relative; display:flex; justify-content:space-between; align-items:center; width:100%;
+  margin-top:18px; padding:12px 21px; border:1px solid #354c58; border-radius:17px;
+  color:#d5e9ec; background:#13222d; font-size:20px; cursor:pointer;
+}
+.settings-link span + span { color:#a5f5ee; font-size:29px; line-height:1; }
+
+.access-editor {
+  width:1320px; background:linear-gradient(145deg,#172d38,#111c27);
+  border-color:#4c6874; box-shadow:0 24px 110px rgba(0,0,0,.7);
+}
+.access-editor h2 { font-size:36px; }
+.access-editor p { color:#b9cfd7; margin:0 0 25px; }
+.access-grid { display:flex; flex-wrap:wrap; margin:0 -7px; }
+.access-editor button {
+  position:relative; border:1px solid #486371; border-radius:16px;
+  background:#203441; color:#edf8fa; font-size:22px; cursor:pointer;
+}
+.access-grid button {
+  flex:0 0 calc(25% - 14px); min-height:92px; margin:0 7px 14px; padding:12px 18px;
+  text-align:left; overflow-wrap:break-word;
+}
+.access-footer { display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
+.access-footer button { min-height:58px; padding:10px 22px; }
+.access-pages { display:flex; align-items:center; }
+.access-pages span { padding:0 24px; color:#b9cfd7; font-size:20px; }
+
+/* El eclipse y el resplandor se mueven a ritmos distintos. */
+#stage:before {
+  transform:scale(1.054);
+  animation:sky-drift 30s ease-in-out infinite alternate;
+}
+@keyframes sky-drift {
+  from { transform:translate3d(-13px,-4px,0) scale(1.054); }
+  to   { transform:translate3d(18px,8px,0) scale(1.075); }
+}
+.atmosphere {
+  position:absolute; pointer-events:none; left:-48px; top:-48px;
+  right:-48px; bottom:-48px; z-index:0;
+  background:
+    radial-gradient(ellipse at 65% 31%,rgba(70,222,222,.21),transparent 31%),
+    radial-gradient(ellipse at 97% 29%,rgba(245,164,92,.12),transparent 26%);
+  animation:sky-glow 17s ease-in-out infinite alternate;
+}
+.atmosphere[data-sky="cloud"],.atmosphere[data-sky="fog"] {
+  background:radial-gradient(ellipse at 68% 27%,rgba(172,203,219,.21),transparent 40%);
+}
+.atmosphere[data-sky="rain"],.atmosphere[data-sky="storm"],.atmosphere[data-sky="snow"] {
+  background:
+    radial-gradient(ellipse at 66% 30%,rgba(95,146,236,.24),transparent 33%),
+    radial-gradient(ellipse at 96% 26%,rgba(173,195,244,.15),transparent 30%);
+}
+.atmosphere[data-sky="moon"] {
+  background:radial-gradient(ellipse at 65% 31%,rgba(116,130,231,.21),transparent 35%);
+}
+@keyframes sky-glow {
+  from { transform:translate3d(-22px,-9px,0); opacity:.30; }
+  to   { transform:translate3d(22px,12px,0); opacity:.90; }
+}
+#stage.atmosphere-paused:before,.atmosphere-paused .atmosphere { animation-play-state:paused; }
+@media (prefers-reduced-motion: reduce) {
+  #stage:before,.atmosphere { animation:none; }
+}
+.weather-badge {
+  position:absolute; right:220px; top:34px; height:56px; z-index:2;
+  display:flex; align-items:center; color:#e9fbfb; pointer-events:none;
+}
+.weather-badge[hidden] { display:none; }
+.weather-symbol { width:29px; height:29px; color:#b9f6ee; margin-right:10px; }
+.weather-symbol svg { display:block; width:100%; height:100%; }
+.weather-temperature { font-size:25px; white-space:nowrap; }
+.weather-location {
+  display:block; color:#c0d4da; font-size:17px; margin:3px 0 0 12px;
+  max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+
+.weather-meta { display:flex; flex-direction:column; margin-left:12px; }
+.weather-meta .weather-location { margin:0; line-height:1.1; }
+.weather-meta small { color:#a9c2c7; font-size:12px; margin-top:3px; }

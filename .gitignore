@@ -1,0 +1,19 @@
+# Paquetes y dependencias locales
+*.ipk
+*.zip
+node_modules/
+dist/
+build/
+
+# Configuración privada y registros
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.log
+*.bak
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
